@@ -1,0 +1,3 @@
+D:/gcc/1курс_лаба_1_ангем_Седых/build/CMakeFiles/angem_program.dir
+D:/gcc/1курс_лаба_1_ангем_Седых/build/CMakeFiles/edit_cache.dir
+D:/gcc/1курс_лаба_1_ангем_Седых/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,21 @@
+# ninja log v7
+29	1402	8174128139193688	CMakeFiles/angem_program.dir/main.cpp.obj	75b81ffd29502ce4
+1149	1508	8174131912324527	angem_program.exe	a2a332ef95a652fd
+56	1843	8174701221264149	build.ninja	4b4f134420e49aba
+56	1843	8174701221064530	D:/gcc/1курс_лаба_1_ангем_Седых/build/cmake_install.cmake	4b4f134420e49aba
+43	2065	8174125818174097	CMakeFiles/angem_program.dir/makeImage.cpp.obj	ccff73306a02d88c
+61	1412	8174125818354668	CMakeFiles/angem_program.dir/drawLine.cpp.obj	335acf73a6f1d33d
+7	1148	8174131900903736	CMakeFiles/angem_program.dir/makeAndFillShape.cpp.obj	da92c1e42e9c5dda
+4	2334	8174701221264149	build.ninja	4b4f134420e49aba
+4	2334	8174701221264149	D:/gcc/1курс_лаба_1_ангем_Седых/build/cmake_install.cmake	4b4f134420e49aba
+109	5160	8174701223496364	CMakeFiles/angem_program.dir/autotests.cpp.obj	3b01dcb776325963
+95	2963	8174702288811876	CMakeFiles/angem_program.dir/drawLine.cpp.obj	335acf73a6f1d33d
+125	3164	8174702289138624	CMakeFiles/angem_program.dir/makeAndFillShape.cpp.obj	da92c1e42e9c5dda
+46	3165	8174702288315013	CMakeFiles/angem_program.dir/main.cpp.obj	75b81ffd29502ce4
+151	3279	8174702289442651	CMakeFiles/angem_program.dir/autotests.cpp.obj	3b01dcb776325963
+75	5167	8174702288606948	CMakeFiles/angem_program.dir/makeImage.cpp.obj	ccff73306a02d88c
+5167	8193	8174702339531511	angem_program.exe	40f2a07f14556202
+97	4698	8174706552976477	CMakeFiles/angem_program.dir/autotests.cpp.obj	3b01dcb776325963
+4699	6643	8174706597985747	angem_program.exe	40f2a07f14556202
+66	2283	8174712710437925	CMakeFiles/angem_program.dir/autotests.cpp.obj	3b01dcb776325963
+2285	2871	8174712732619980	angem_program.exe	40f2a07f14556202
