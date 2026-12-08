@@ -89,6 +89,14 @@ build CMakeFiles/angem_program.dir/autotests.cpp.obj: CXX_COMPILER__angem_progra
   OBJECT_FILE_DIR = CMakeFiles\angem_program.dir
   TARGET_SUPPORT_DIR = CMakeFiles\angem_program.dir
 
+build CMakeFiles/angem_program.dir/segmentedDequeAutotest.cpp.obj: CXX_COMPILER__angem_program_unscanned_Debug D$:/gcc/1курс_лаба_1_ангем_Седых/segmentedDequeAutotest.cpp || cmake_object_order_depends_target_angem_program
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\angem_program.dir\segmentedDequeAutotest.cpp.obj.d
+  FLAGS = -g -std=gnu++20
+  OBJECT_DIR = CMakeFiles\angem_program.dir
+  OBJECT_FILE_DIR = CMakeFiles\angem_program.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\angem_program.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target angem_program
@@ -97,7 +105,7 @@ build CMakeFiles/angem_program.dir/autotests.cpp.obj: CXX_COMPILER__angem_progra
 #############################################
 # Link the executable angem_program.exe
 
-build angem_program.exe: CXX_EXECUTABLE_LINKER__angem_program_Debug CMakeFiles/angem_program.dir/main.cpp.obj CMakeFiles/angem_program.dir/makeImage.cpp.obj CMakeFiles/angem_program.dir/drawLine.cpp.obj CMakeFiles/angem_program.dir/makeAndFillShape.cpp.obj CMakeFiles/angem_program.dir/autotests.cpp.obj
+build angem_program.exe: CXX_EXECUTABLE_LINKER__angem_program_Debug CMakeFiles/angem_program.dir/main.cpp.obj CMakeFiles/angem_program.dir/makeImage.cpp.obj CMakeFiles/angem_program.dir/drawLine.cpp.obj CMakeFiles/angem_program.dir/makeAndFillShape.cpp.obj CMakeFiles/angem_program.dir/autotests.cpp.obj CMakeFiles/angem_program.dir/segmentedDequeAutotest.cpp.obj
   CONFIG = Debug
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
