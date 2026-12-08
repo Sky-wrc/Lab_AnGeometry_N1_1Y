@@ -104,16 +104,16 @@ int drawLineDDA(std::vector<std::vector<unsigned char>>& matrix, int a, int xSta
     int dy = abs(yEnd-yStart);
     double nextX=xStart;
     double nextY=yStart;
-    int stepsAmount = dx>=dy?dx:dy; 
-    double xRatio = (double)dx / (double)stepsAmount;
-    double yRatio = (double)dy / (double)stepsAmount;
-    std::cout<<stepsAmount<<" "<<xRatio<<" "<<yRatio<<"\n";
+    int stepsAmount = dx>=dy?dx:dy;
+    if(stepsAmount==0)
+        return 0;
+    double xRatio = xStart < xEnd ? (double)dx/(double)stepsAmount : (double)dx/(double)stepsAmount*-1.0;
+    double yRatio = yStart < yEnd ? (double)dy/(double)stepsAmount : (double)dy/(double)stepsAmount*-1.0;
+    //std::cout<<stepsAmount<<" "<<xRatio<<" "<<yRatio<<"\n";
     for(int i=0;i<stepsAmount;i++){
         nextX+=xRatio;
         nextY+=yRatio;
         matrix[round(nextY)][3*round(nextX)+1] = 0;
     }
-
-
     return 1;
 }

@@ -75,9 +75,6 @@ Deque<Q>::Deque()
 
 template <typename Q>
 Deque<Q>::~Deque(){
-    for(int i=0;i<segmentCount;i++){
-        delete[] segments[i];
-    }
     delete[] segments;
 }
 
@@ -275,7 +272,7 @@ int Deque<Q>::clear(){
 template <typename Q>
 size_t Deque<Q>::toArray(Q*& array){
     if(elementCount==0){
-        Q* array = new Q[1];
+        array = new Q[1];
         array[0] = 0;
         return 0;
     }

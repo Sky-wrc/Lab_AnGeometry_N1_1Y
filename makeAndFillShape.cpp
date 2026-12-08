@@ -37,6 +37,8 @@ int runFillShape(std::vector<std::vector<unsigned char>>& matrix, int a, char* f
         case 0:
         {
             runScanLine(matrix,a,fileName);
+            std::strcpy(fileName, "FilledScanLineShapeImage.png");
+            makeImage(matrix, a, fileName);
             break;
         }
         case 1:
@@ -45,6 +47,8 @@ int runFillShape(std::vector<std::vector<unsigned char>>& matrix, int a, char* f
             std::cout<<"Enter unsigned integer coordinates [0,"<<a-1<<"] separated with space x, y - fill point:\n";
             std::cin >> xFillPoint >> yFillPoint;
             runFloodFill4Connections(matrix,a,fileName,xFillPoint,yFillPoint);
+            std::strcpy(fileName, "Filled4-ConnectedFloodFillShapeImage.png");
+            makeImage(matrix,a,fileName);
             break;
         }
         case 2:
@@ -53,6 +57,8 @@ int runFillShape(std::vector<std::vector<unsigned char>>& matrix, int a, char* f
             std::cout<<"Enter unsigned integer coordinates [0,"<<a-1<<"] separated with space x, y - fill point:\n";
             std::cin >> xFillPoint >> yFillPoint;
             runFloodFill8Connections(matrix,a,fileName,xFillPoint,yFillPoint);
+            std::strcpy(fileName, "Filled8-ConnectedFloodFillShapeImage.png");
+    makeImage(matrix,a,fileName);
             break;
         }
     }
@@ -81,8 +87,7 @@ int runScanLine(std::vector<std::vector<unsigned char>>& matrix, int a, char* fi
         count = 0;
         fakeStack.assign(10,0);
     }
-    std::strcpy(fileName, "FilledScanLineShapeImage.png");
-    makeImage(matrix, a, fileName);
+    
     return 1;
 }
 
@@ -112,8 +117,6 @@ int runFloodFill4Connections(std::vector<std::vector<unsigned char>>& matrix, in
             stack+=newX;
         }
     }
-    std::strcpy(fileName, "Filled4-ConnectedFloodFillShapeImage.png");
-    makeImage(matrix,a,fileName);
     return 1;
 }
 
@@ -143,7 +146,6 @@ int runFloodFill8Connections(std::vector<std::vector<unsigned char>>& matrix, in
             stack+=newX;
         }
     }
-    std::strcpy(fileName, "Filled8-ConnectedFloodFillShapeImage.png");
-    makeImage(matrix,a,fileName);
+    
     return 1;
 }

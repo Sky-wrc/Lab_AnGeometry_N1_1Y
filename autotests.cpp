@@ -35,6 +35,7 @@ int runAutotests(std::vector<std::vector<unsigned char>>& matrix, int a) {
         drawLineBresenham(matrix, a, 4, 6, 1, 1);
         char fileName[] = "test6_FilledShapeImage.png";
         runScanLine(matrix,a,fileName);
+        makeImage(matrix,a,fileName);
         std::cout<<"Saved: test6_FilledShapeImage.png\n";
     }
     if (confirm("7. Square (2, 2)-(6, 6), seed (4, 4), 4-connected fill.")) {
@@ -45,6 +46,7 @@ int runAutotests(std::vector<std::vector<unsigned char>>& matrix, int a) {
     drawLineBresenham(matrix, a, 2, 6, 2, 2);
     char fileName[64] = "test7_square_fill4.png";
     runFloodFill4Connections(matrix, a, fileName, 4, 4);
+    makeImage(matrix,a,fileName);
     std::cout << "Saved: " << fileName << "\n";
     }
     if (confirm("8. Triangle (1, 1), (7, 1), (4, 7), widened lines, seed (4, 3), 8-connected fill.")) {
@@ -54,6 +56,7 @@ int runAutotests(std::vector<std::vector<unsigned char>>& matrix, int a) {
         drawLineBresenhamWidened(matrix, a, 4, 8, 1, 1);
         char fileName[64] = "test8_widened_fill8.png";
         runFloodFill8Connections(matrix, a, fileName, 4, 3);
+        makeImage(matrix,a,fileName);
         std::cout << "Saved: " << fileName << "\n";
     }
     return 1;
