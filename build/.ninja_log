@@ -30,3 +30,14 @@
 21	4074	8184666192137286	CMakeFiles/angem_program.dir/makeImage.cpp.obj	ccff73306a02d88c
 54	4077	8184666192484410	CMakeFiles/angem_program.dir/autotests.cpp.obj	3b01dcb776325963
 4077	4477	8184666232710165	angem_program.exe	8f0b455a8f4fbf09
+128	2222	8186944472557293	CMakeFiles/angem_program.dir/segmentedDequeAutotest.cpp.obj	15cd4ace0b336e3a
+95	2248	8186944472225076	CMakeFiles/angem_program.dir/makeAndFillShape.cpp.obj	da92c1e42e9c5dda
+16	2275	8186944471384165	CMakeFiles/angem_program.dir/main.cpp.obj	75b81ffd29502ce4
+65	2287	8186944471928152	CMakeFiles/angem_program.dir/drawLine.cpp.obj	335acf73a6f1d33d
+110	2294	8186944472375659	CMakeFiles/angem_program.dir/autotests.cpp.obj	3b01dcb776325963
+41	2584	8186944471678491	CMakeFiles/angem_program.dir/makeImage.cpp.obj	ccff73306a02d88c
+2585	4404	8186944497081806	angem_program.exe	8f0b455a8f4fbf09
+100	3295	8186947771826417	CMakeFiles/angem_program.dir/drawLine.cpp.obj	335acf73a6f1d33d
+53	3321	8186947771257313	CMakeFiles/angem_program.dir/main.cpp.obj	75b81ffd29502ce4
+156	3499	8186947772381313	CMakeFiles/angem_program.dir/autotests.cpp.obj	3b01dcb776325963
+75	3993	8186947771561504	CMakeFiles/angem_program.dir/makeImage.cpp.obj	ccff73306a02d88c
