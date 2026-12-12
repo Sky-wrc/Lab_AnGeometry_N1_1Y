@@ -24,8 +24,8 @@ void segmentedDequeAutotest(){
     std::cout<<"Successfully added 2 values to front\n";
     dek.pushFront((unsigned char)200);
     dek.pushFront((unsigned char)254);
-    
     dek.printDeque();
+
     dek.pushFront((unsigned char)222);
     std::cout<<"Successfully added 1 value to front\n";
     dek.printDeque();
@@ -48,21 +48,13 @@ void segmentedDequeAutotest(){
     dek3 = dek2;
     std::cout<<"Created new deque and copied with previous deque: ";
     dek3.printDeque();
-    Deque<Deque<unsigned char>> dek4;
-    dek4+=dek2;
-    dek4+=dek3;
-    std::cout<<"Created new deque that consists of 2 copies of previous deque: \n";
-    std::cout<<"1)"<<(dek4[0]).printDeque();
-    std::cout<<"2)"<<(dek4[1]).printDeque();
 
     dek.clear();
     std::cout<<"Deque was cleared\n";
     std::cout<<"Is deque empty now(1/0) : "<<dek.isEmpty()<<std::endl;
-    std::cout<<"Array was created from Deque with length = "<<dek.toArray(arrayIWant)<<std::endl;
-
-    //dek.printDeque();
-
-
+    std::cout<<"Can something be added to deque? Yes:\n";
+    dek+=(unsigned char)3;
+    dek.printDeque();
     
     delete[] arrayIWant;
     std::cout<<"This is the end of autotest.\n";

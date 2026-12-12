@@ -1,20 +1,16 @@
 #ifndef _SEGMENTED_DEQUE_
 #define _SEGMENTED_DEQUE_
 #define SEGMENTSIZE 64
+#include <iostream>
 #include <cstddef>
 
 template <typename Q>
 class Deque {
 private:
-    struct Segment
-    {
-        static const size_t segmentSize = SEGMENTSIZE;
-        Q data[segmentSize];
-    };
-    Segment** segments;
+    Q** data;
     size_t segmentsArrayCapacity;
     int backSegment;
-    int backIndex; // на самом деле backCount
+    int backIndex; // на самом деле backIndex+1
     int frontSegment;
     int frontIndex;
     size_t elementCount;
@@ -45,24 +41,22 @@ public:
 
 template <typename Q>
 void Deque<Q>::increaseSegmentsCapacity(){ 
-    size_t newCapacity = segmentsArrayCapacity==0?4:segmentsArrayCapacity+=2;
-    Segment** increased = new Segment*[newCapacity];
-    for(int i=0;i<segmentCount;i++){
-        increased[i]=segments[i];
+    size_t newCapacity = segmentsArrayCapacity==0?4:segmentsArrayCapacity*2;
+    Q** increased = new Q*[newCapacity];
+    for(int i=0;i<newCapacity;i++)
+        increased[i]=nullptr;
+    if (data != nullptr) {
+        for (size_t i = 0; i < segmentsArrayCapacity; ++i)
+            increased[i] = data[i];
+        delete[] data;
     }
-    for (size_t i = segmentCount; i < newCapacity; ++i) {
-        increased[i] = nullptr;
-    }
-    delete[] segments;
-    segments = increased;
+    data = increased;
     segmentsArrayCapacity = newCapacity;
-//    std::cout<<"Segmented\n";
 }
-
 
 template <typename Q>
 Deque<Q>::Deque()
-    : segments(nullptr),
+    : data(nullptr),
     segmentCount(0),
     segmentsArrayCapacity(0),
     frontSegment(0),
@@ -75,27 +69,40 @@ Deque<Q>::Deque()
 
 template <typename Q>
 Deque<Q>::~Deque(){
-    delete[] segments;
+    for(int j=frontSegment;j<=backSegment;j++){
+        delete[] data[j];
+    }
+    delete[] data;
+}
+
+template <typename Q>
+int Deque<Q>::isEmpty() const{
+    return elementCount==0?1:0;
+}
+
+template <typename Q>
+int Deque<Q>::size() const{
+    return elementCount;
 }
 
 template <typename Q>
 int Deque<Q>::printDeque() const{
-    if (segments == nullptr)
+    if (data[backSegment] == nullptr)
         return 0;
     std::cout<<"This is your Deque divided by segments:"<<std::endl;
     for(size_t i = frontSegment;i <=backSegment;i++){
         if (i == frontSegment && i == backSegment)
             for(size_t j = frontIndex;j<backIndex;j++)
-                std::cout<<(int)(segments[i]->data[j])<<" ";
+                std::cout<<(int)(data[i][j])<<" ";
         if (i == frontSegment && i != backSegment)
             for(size_t j = frontIndex;j<SEGMENTSIZE;j++)
-                std::cout<<(int)(segments[i]->data[j])<<" ";
+                std::cout<<(int)(data[i][j])<<" ";
         if (i != frontSegment && i == backSegment)
             for(size_t j = 0;j<backIndex;j++)
-                std::cout<<(int)(segments[i]->data[j])<<" ";
+                std::cout<<(int)(data[i][j])<<" ";
         if (i != frontSegment && i != backSegment)
             for(size_t j = 0;j<SEGMENTSIZE;j++)
-                std::cout<<(int)(segments[i]->data[j])<<" ";
+                std::cout<<(int)(data[i][j])<<" ";
         if(i==backSegment && backIndex==0)
             continue;
         std::cout<<"\n";
@@ -118,18 +125,18 @@ int Deque<Q>::pushBack(const Q& value){
     if(segmentsArrayCapacity<=backSegment+1){
         increaseSegmentsCapacity();  
     }
-    if (segments[backSegment] == nullptr) {
-        segments[backSegment] = new Segment;
+    if (data[backSegment] == nullptr) {
+        data[backSegment] = new Q[SEGMENTSIZE];
         ++segmentCount;
     }
-    segments[backSegment]->data[backIndex] = value;
+    data[backSegment][backIndex] = value;
     ++backIndex;
     ++elementCount;
     if(backIndex == SEGMENTSIZE){
         ++backSegment;
         ++segmentCount;
-        if (segments[backSegment] == nullptr) {
-            segments[backSegment] = new Segment;
+        if (data[backSegment] == nullptr) {
+            data[backSegment] = new Q[SEGMENTSIZE];
         }
         backIndex = 0;
     }
@@ -140,8 +147,11 @@ int Deque<Q>::pushBack(const Q& value){
 template <typename Q>
 int Deque<Q>::popBack(){
     if(backIndex==0){
-        if(backSegment==0)
+        if(backSegment==0){
+            clear();
             return 0;
+        }
+        data[backSegment] = nullptr;
         --backSegment;
         --segmentCount;
         backIndex=SEGMENTSIZE-1;
@@ -156,10 +166,16 @@ int Deque<Q>::popBack(){
 
 template <typename Q>
 int Deque<Q>::popFront(){
+    if(elementCount==0)
+        return 0;
     if(frontIndex==SEGMENTSIZE-1){
-        if(frontSegment==segmentsArrayCapacity)
+        if(frontSegment==segmentsArrayCapacity){
+            clear();
             return 0;
+        }
+        data[frontSegment] = nullptr;
         frontSegment++;
+        elementCount--;
         segmentCount--;
         frontIndex=0;
     }
@@ -177,14 +193,14 @@ int Deque<Q>::pushFront(const Q& value){
     if (frontIndex > 0) {
         --frontIndex;
         elementCount++;
-        segments[frontSegment]->data[frontIndex] = value;
+        data[frontSegment][frontIndex] = value;
         return 1;
     }
     if(segmentsArrayCapacity<=backSegment+1){
         increaseSegmentsCapacity();  
     }
-    if (segments[backSegment] == nullptr) {
-        segments[backSegment] = new Segment;
+    if (data[backSegment] == nullptr) {
+        data[backSegment] = new Q[SEGMENTSIZE];
     }
     
     ++backIndex;
@@ -192,10 +208,13 @@ int Deque<Q>::pushFront(const Q& value){
     if(backIndex == SEGMENTSIZE){
         ++backSegment;
         ++segmentCount;
-        if (segments[backSegment] == nullptr) {
-            segments[backSegment] = new Segment;
+        if (data[backSegment] == nullptr) {
+            data[backSegment] = new Q[SEGMENTSIZE];
         }
         backIndex = 0;
+    }
+    if(elementCount==0){
+        data[backSegment][frontIndex] = value;
     }
     for(j=backSegment;j >= frontSegment;--j){
         int begin=SEGMENTSIZE-1,end=0;
@@ -205,15 +224,15 @@ int Deque<Q>::pushFront(const Q& value){
             end=frontIndex;
         for (i = begin; i >= end; i--) {
             if(i==0 && j>frontSegment){
-                segments[j]->data[i] = segments[j-1]->data[SEGMENTSIZE-1];
+                data[j][i] = data[j-1][SEGMENTSIZE-1];
             }
             else if(i==0 && j==frontSegment)
                 break;
             else
-                segments[j]->data[i] = segments[j]->data[i-1];
+                data[j][i] = data[j][i-1];
         }
     }
-    segments[frontSegment]->data[frontIndex] = value;
+    data[frontSegment][frontIndex] = value;
     return 1;
 }
 
@@ -222,7 +241,7 @@ Q& Deque<Q>::front(){
     static Q missing;
     if(elementCount==0)
         return missing;
-    return segments[frontSegment]->data[frontIndex];
+    return data[frontSegment][frontIndex];
 }
 
 template <typename Q>
@@ -230,34 +249,12 @@ Q& Deque<Q>::back(){
     static Q missing;
     if(elementCount==0)
         return missing;
-    return segments[backSegment]->data[backIndex-1];
-}
-
-template <typename Q>
-int Deque<Q>::isEmpty() const{
-    return elementCount==0?:0;
-}
-
-template <typename Q>
-int Deque<Q>::size() const{
-    int sizeOfDeque=0,end=SEGMENTSIZE,begin=0,i,j;
-    for(j=frontSegment;j<=backSegment;j++){
-        end=SEGMENTSIZE;
-        begin=0;
-        if(j==frontSegment)
-            begin=frontIndex;
-        if(j==backSegment)
-            end=backIndex;
-        for (i = begin; i < end; i++) {
-            sizeOfDeque++;
-        }
-    }
-    return sizeOfDeque;
+    return data[backSegment][backIndex-1];
 }
 
 template <typename Q>
 int Deque<Q>::clear(){
-    if(segments[backSegment]==nullptr)
+    if(data[backSegment]==nullptr)
         return -1;
     segmentCount=0;
     backIndex=0;
@@ -265,7 +262,6 @@ int Deque<Q>::clear(){
     frontSegment=0;
     backSegment=0;
     elementCount=0;
-    segments[backSegment]->data[backIndex]=0;
     return 1;
 }
 
@@ -286,7 +282,7 @@ size_t Deque<Q>::toArray(Q*& array){
         if(j==backSegment)
             end=backIndex;
         for (i = begin; i < end; i++) {
-            array[counter++]=segments[j]->data[i];
+            array[counter++]=data[j][i];
         }
     }
     
@@ -294,22 +290,22 @@ size_t Deque<Q>::toArray(Q*& array){
 }
 
 template <typename Q>
-Deque<Q>::Deque(const Deque<Q>& other) : segments(nullptr),
-    segmentCount(0),
+Deque<Q>::Deque(const Deque<Q>& other) : data(nullptr),
     segmentsArrayCapacity(0),
     frontSegment(other.frontSegment),
     frontIndex(other.frontIndex),
     backSegment(other.backSegment),
     backIndex(other.backIndex),
+    segmentCount(other.segmentCount),
     elementCount(other.elementCount){ int i,j;
-    if (other.segments == nullptr || other.segmentsArrayCapacity == 0) {
+    if (other.data == nullptr || other.segmentsArrayCapacity == 0) {
         return;
     }
     while(segmentsArrayCapacity<=backSegment+1)
         increaseSegmentsCapacity();
     for(j=frontSegment;j<=backSegment;j++){
-        if(segments[j]==nullptr)
-            segments[j] = new Segment;
+        if(data[j]==nullptr)
+            data[j] = new Q[SEGMENTSIZE];
         int end=SEGMENTSIZE;
         int begin=0;
         if(j==frontSegment)
@@ -317,7 +313,7 @@ Deque<Q>::Deque(const Deque<Q>& other) : segments(nullptr),
         if(j==backSegment)
             end=backIndex;
         for (i = begin; i < end; i++) {
-            segments[j]->data[i]=other.segments[j]->data[i];
+            data[j][i]=other.data[j][i];
         }
     }
 }
@@ -328,22 +324,22 @@ Deque<Q>& Deque<Q>::operator=(const Deque<Q>& other){
     if(this==&other){
         return *this;
     }
-    if (other.segments == nullptr || other.segmentsArrayCapacity == 0) {
+    if (other.data == nullptr || other.segmentsArrayCapacity == 0) {
         return *this;
     }
-    segments = nullptr;
-    segmentCount = 0;
+    data = nullptr;
     segmentsArrayCapacity = 0;
     frontSegment = other.frontSegment;
     frontIndex = other.frontIndex;
     backSegment = other.backSegment;
     backIndex = other.backIndex;
     elementCount = other.elementCount;
+    segmentCount= other.segmentCount;
     while(segmentsArrayCapacity<=backSegment+1)
         increaseSegmentsCapacity();
     for(j=frontSegment;j<=backSegment;j++){
-        if(segments[j]==nullptr)
-            segments[j] = new Segment;
+        if(data[j]==nullptr)
+            data[j] = new Q[SEGMENTSIZE];
         int end=SEGMENTSIZE;
         int begin=0;
         if(j==frontSegment)
@@ -351,7 +347,7 @@ Deque<Q>& Deque<Q>::operator=(const Deque<Q>& other){
         if(j==backSegment)
             end=backIndex;
         for (i = begin; i < end; i++) {
-            segments[j]->data[i]=other.segments[j]->data[i];
+            data[j][i]=other.data[j][i];
         }
     }
 
@@ -366,8 +362,8 @@ Q& Deque<Q>::operator[](const size_t index){
     if(elementCount-1<index)
         return missing;
     for(j=frontSegment;j<=backSegment;j++){
-        if(segments[j]==nullptr)
-            segments[j] = new Segment;
+        if(data[j]==nullptr)
+            data[j] = new Q[SEGMENTSIZE];
         int end=SEGMENTSIZE;
         int begin=0;
         if(j==frontSegment)
@@ -376,7 +372,7 @@ Q& Deque<Q>::operator[](const size_t index){
             end=backIndex;
         for (i = begin; i < end; i++) {
             if(indexCount==index)
-                return segments[j]->data[i];
+                return data[j][i];
             indexCount++;
         }
     }

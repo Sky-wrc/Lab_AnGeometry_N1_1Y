@@ -67,7 +67,7 @@ int runFillShape(std::vector<std::vector<unsigned char>>& matrix, int a, char* f
 
 
 int runScanLine(std::vector<std::vector<unsigned char>>& matrix, int a, char* fileName){
-    std::vector<int> fakeStack(10);
+    Deque<int> stack;
     int i,count=0,j;
     bool inLine=0;
     for(i=0;i<a;i++){
@@ -76,16 +76,16 @@ int runScanLine(std::vector<std::vector<unsigned char>>& matrix, int a, char* fi
                 inLine=1;
             }
             if(inLine==1 && matrix[i][j*3+1]!=0){
-                fakeStack[count++]=j-1;
-                fakeStack[count++]=i;
+                stack+=j-1;
+                stack+=i;
                 inLine = 0;
             }
         }
         if(count>=4){
-            drawLineBresenham(matrix,a,fakeStack[0],fakeStack[1],fakeStack[2],fakeStack[3]);
+            drawLineBresenham(matrix,a,stack[0],stack[1],stack[2],stack[3]);
         }
         count = 0;
-        fakeStack.assign(10,0);
+        stack.clear();
     }
     
     return 1;

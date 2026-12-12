@@ -59,9 +59,9 @@ int main(){
     std::strcpy(fileName,"defaultImageName.png");
     std::vector<std::vector<unsigned char>> matrix(a, std::vector<unsigned char>(a*3,255));
     int choice = 0;
+    std::cout << "Enter a number from 0 to 7\n";
     while (true) {
         printMenu();
-        //std::cout << "Enter a number from 1 to 6\n";
         if (!(std::cin >> choice)) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
